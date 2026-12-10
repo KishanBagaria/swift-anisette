@@ -52,7 +52,9 @@ function_body_length: 100
 line_length: 135
 file_length: 1000
 type_body_length: 500
-cyclomatic_complexity: 12
+cyclomatic_complexity:
+  warning: 12
+  ignores_case_statements: true
 function_parameter_count: 7
 implicit_return:
   included:

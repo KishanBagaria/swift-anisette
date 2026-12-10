@@ -124,7 +124,6 @@ enum MachOExtraction {
         }
     }
 
-    // swiftlint:disable cyclomatic_complexity
     private static func normalize(_ image: MachO, segments: [String: Data], symbols: [MachO.Symbol], exports: Data) throws -> Data {
         var header = image.data
         try header.put(try header.integer(at: 24, as: UInt32.self) & 0x7fffffff, at: 24)
@@ -204,5 +203,4 @@ enum MachOExtraction {
         _ = try MachO(output)
         return output
     }
-    // swiftlint:enable cyclomatic_complexity
 }

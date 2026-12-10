@@ -55,7 +55,6 @@ extension MachO {
         return segment.offset + Int(offset)
     }
 
-    // swiftlint:disable cyclomatic_complexity
     private mutating func relocateOpcodes(_ stream: Data, binding: Bool, lazy: Bool,
                                           to address: UInt64, resolve: (String) throws -> UInt64) throws {
         var cursor = 0, segment = 0
@@ -120,7 +119,6 @@ extension MachO {
             }
         }
     }
-    // swiftlint:enable cyclomatic_complexity
 
     private mutating func relocateChains(_ fixups: Data, to address: UInt64, resolve: (String) throws -> UInt64) throws {
         let header = DyldChainedFixupsHeader(layout: try fixups.machLayout(at: 0))
