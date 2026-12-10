@@ -1,7 +1,6 @@
 import Foundation
 
 extension GuestServices {
-    // swiftlint:disable cyclomatic_complexity
     func xpcService(_ name: String) throws -> Bool {
         switch name {
         case "xpcConnectionSendMessageWithReplySync": try result(newXPCObject(xpcSyncReply))
@@ -78,7 +77,6 @@ extension GuestServices {
         }
         return true
     }
-    // swiftlint:enable cyclomatic_complexity
 
     func releaseXPCObject(_ object: UInt64) throws {
         guard var value = xpcObjects[object] else { return }

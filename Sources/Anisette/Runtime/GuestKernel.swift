@@ -3,7 +3,6 @@ import Crypto
 import CryptoExtras
 
 extension GuestServices {
-    // swiftlint:disable cyclomatic_complexity
     func kernelService(_ name: String) throws -> Bool {
         switch name {
         case "ioConnectCallStructMethod": try ioConnect()
@@ -55,7 +54,6 @@ extension GuestServices {
         }
         return true
     }
-    // swiftlint:enable cyclomatic_complexity
 
     private func createKernelBuffer(_ address: UInt64, capacity: UInt64) throws {
         if bufferVtable == 0 {

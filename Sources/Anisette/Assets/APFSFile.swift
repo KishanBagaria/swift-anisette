@@ -8,7 +8,6 @@ import MachOKit
 enum APFSFile {
     struct Extent: Sendable { let logical: UInt64; let physical: UInt64; let length: UInt64 }
 
-    // swiftlint:disable:next cyclomatic_complexity
     static func open(_ path: String, in tree: APFSTree) async throws -> AssetFile {
         let records = try await tree.resolve(path)
         guard let inode = try records.first(where: { try $0.kind == 3 })?.value else { throw AnisetteError("APFS file has no inode") }
