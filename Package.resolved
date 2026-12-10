@@ -1,5 +1,5 @@
 {
-  "originHash" : "54fc2c0f89a1b28829261628edc460904b055029bdd074942c2bf81733e2824a",
+  "originHash" : "4aeed72509c4a4a83c6be8657be2c1b4176a8fdba3a7310d82c895a41433f422",
   "pins" : [
     {
       "identity" : "libzbitmap",
@@ -24,7 +24,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/p-x9/MachOKit",
       "state" : {
-        "revision" : "e9896200470897df1c34b2bfc9f181fa8421bed9"
+        "revision" : "36ac4c9687abf01cab350b2ac0de3bd95c5f85da",
+        "version" : "0.57.0"
       }
     },
     {
