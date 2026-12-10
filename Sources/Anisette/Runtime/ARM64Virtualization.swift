@@ -30,8 +30,7 @@ enum ARM64 {
     static let cpacrFPEN: UInt64 = 0x3 << 20
     static let mairNormalWB: UInt64 = 0xff
     // M | C | I | DZE | UCT | UCI | EOS | EIS | SPAN (A=0 unaligned ok, WXN=0)
-    static let sctlrEL1: UInt64 = (1 << 0) | (1 << 2) | (1 << 11) | (1 << 12)
-        | (1 << 14) | (1 << 15) | (1 << 22) | (1 << 23) | (1 << 26)
+    static let sctlrEL1: UInt64 = [0, 2, 11, 12, 14, 15, 22, 23, 26].reduce(0) { $0 | (UInt64(1) << $1) }
     static let tableDescriptorBits: UInt64 = 0x3
     // Valid page, AttrIndx=0, AP=00 (EL1 RW), SH=11 (Inner Shareable), AF=1, nG=1
     static let rwPageDescriptorBits: UInt64 = (1 << 11) | (1 << 10) | (3 << 8) | 0x3
@@ -54,7 +53,8 @@ enum ARM64 {
         let ipaLimit = effectiveIPABits >= 63 ? UInt64.max : (UInt64(1) << effectiveIPABits)
         guard ipaBase < ipaLimit else { return nil }
         // T0SZ=16 (48-bit VA), IRGN0=1, ORGN0=1, SH0=3, TG0=0 (4 KiB), EPD1=1, TG1=2, IPS=ips
-        let tcr: UInt64 = 16 | (1 << 8) | (1 << 10) | (3 << 12) | (1 << 23) | (2 << 30) | (UInt64(ips) << 32)
+        var tcr: UInt64 = 16 | (1 << 8) | (1 << 10) | (3 << 12)
+        tcr |= (1 << 23) | (2 << 30) | (UInt64(ips) << 32)
         return (tcr, ipaLimit)
     }
 
@@ -484,8 +484,6 @@ final class GuestWorkerThread: @unchecked Sendable {
     private func runLoop() {
         #if canImport(Darwin)
         pthread_setname_np(name)
-        #else
-        pthread_setname_np(pthread_self(), String(name.prefix(15)))
         #endif
         thread = pthread_self()
         readySemaphore.signal()
